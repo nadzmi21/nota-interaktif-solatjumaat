@@ -1,0 +1,961 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#142d4e">
+<title>Pembelajaran Interaktif | Solat Jumaat dan Khutbah Jumaat</title>
+<style>
+:root{
+  --navy:#142d4e;--navy2:#203f63;--gold:#c9a45c;
+  --cream:#fbf8f0;--pink:#f4e8e9;--sage:#e7eee7;
+  --ink:#263342;--muted:#687586;--white:#fff;
+  --line:#e5e7eb;--green:#28734b;--red:#a63d3d;
+  --shadow:0 12px 35px rgba(20,45,78,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--cream);color:var(--ink);
+  font-family:Arial,Helvetica,sans-serif;line-height:1.7}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.container{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;z-index:50;background:#fff;
+  box-shadow:0 3px 15px #142d4e12}
+.navbar{display:flex;align-items:center;justify-content:space-between;
+  min-height:70px;gap:15px}
+.brand{font-weight:800;color:var(--navy);font-size:17px}
+.brand span{color:var(--gold)}
+.menu-toggle{display:none;border:0;background:var(--navy);color:#fff;
+  border-radius:9px;padding:8px 12px}
+nav{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+nav a{font-size:12px;font-weight:700;padding:8px 9px;border-radius:8px}
+nav a:hover{background:var(--sage);color:var(--navy)}
+.hero{background:linear-gradient(120deg,#142d4e,#294b70);
+  color:#fff;padding:75px 0 65px;position:relative;overflow:hidden}
+.hero:after{content:"☪";position:absolute;right:7%;top:5px;
+  font-size:210px;color:#ffffff12}
+.hero-content{position:relative;z-index:1;max-width:760px}
+.kicker{color:var(--gold);font-weight:800;letter-spacing:2px;
+  text-transform:uppercase;font-size:12px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.12;margin:12px 0}
+.hero p{font-size:18px;color:#e5edf5;max-width:680px}
+.btn{border:0;border-radius:10px;padding:11px 18px;font-weight:700;
+  display:inline-block;transition:.2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:var(--gold);color:#182b40}
+.btn-dark{background:var(--navy);color:#fff}
+.btn-light{background:#fff;color:var(--navy)}
+.btn-outline{background:transparent;border:1px solid var(--navy);color:var(--navy)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.section{padding:58px 0}
+.section.alt{background:#fff}
+.section-heading{margin-bottom:26px}
+.section-kicker{color:#a17b36;font-size:12px;font-weight:800;letter-spacing:1.5px}
+h2{color:var(--navy);font-size:clamp(25px,4vw,36px);line-height:1.2;margin:6px 0 10px}
+h3{color:var(--navy);margin-top:0}
+.muted,.form-hint{color:var(--muted);font-size:14px}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card,.info-card,.activity-card{background:#fff;border:1px solid var(--line);
+  border-radius:16px;padding:22px;box-shadow:var(--shadow)}
+.info-card{box-shadow:none;background:var(--cream)}
+.info-card .symbol{font-size:27px}
+.number{display:inline-grid;place-items:center;width:34px;height:34px;
+  border-radius:50%;background:var(--sage);color:var(--navy);font-weight:800;margin-right:8px}
+.gold-line{height:3px;width:55px;background:var(--gold);margin:12px 0}
+.arabic{font-family:"Times New Roman",serif;font-size:25px;line-height:2;
+  direction:rtl;text-align:right;color:#183c36;margin:12px 0}
+.translation{background:var(--sage);padding:13px 16px;border-radius:10px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}
+th,td{padding:12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--navy);color:#fff}
+.form-group{margin:14px 0}
+.form-group label{display:block;font-weight:700;margin-bottom:5px}
+.form-control{width:100%;border:1px solid #cbd2da;border-radius:9px;
+  padding:11px 12px;background:#fff;color:var(--ink)}
+.form-control:focus{outline:2px solid #c9a45c66;border-color:var(--gold)}
+.message{display:none;padding:12px 14px;border-radius:9px;margin:12px 0;font-size:14px}
+.message.show{display:block}
+.message.info{background:#e9f0f8;color:#244a70}
+.message.success{background:#e6f4eb;color:#205b39}
+.message.error{background:#fae9e8;color:#8d2929}
+.hidden{display:none!important}
+.student-strip{background:#f2eee3;border-bottom:1px solid #e6dfce;padding:9px 0}
+.student-strip .container{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.badge{display:inline-block;background:var(--sage);padding:4px 10px;
+  border-radius:30px;font-size:12px;font-weight:700}
+.activity-card{margin:18px 0}
+.question{padding:15px 0;border-bottom:1px solid var(--line)}
+.question-title{font-weight:700;margin-bottom:8px}
+.option-list{display:grid;gap:8px}
+.option{display:flex;gap:9px;align-items:flex-start;background:#f8f9fa;
+  border:1px solid var(--line);padding:9px 12px;border-radius:9px;cursor:pointer}
+.option:hover{border-color:var(--gold)}
+.feedback{font-size:13px;margin-top:8px;font-weight:700}
+.feedback.good{color:var(--green)}
+.feedback.bad{color:var(--red)}
+.score-panel{background:var(--navy);color:#fff;padding:20px;border-radius:14px;margin-top:18px}
+.score-number{font-size:38px;font-weight:800;color:#f1d18b}
+.kbat-model{background:var(--sage);padding:13px;border-radius:9px;margin-top:9px}
+.notice{border-left:4px solid var(--gold);background:#fff8e8;padding:14px 17px;border-radius:8px}
+footer{background:var(--navy);color:#dce5ef;padding:28px 0;text-align:center;font-size:13px}
+.spacer-top{margin-top:18px}
+ul,ol{padding-left:23px}
+li{margin:5px 0}
+@media(max-width:850px){
+  .menu-toggle{display:block}
+  nav{display:none;position:absolute;top:70px;left:0;right:0;background:#fff;
+    padding:12px 4%;box-shadow:var(--shadow);max-height:75vh;overflow:auto}
+  nav.open{display:flex;align-items:stretch;flex-direction:column}
+  nav a{font-size:14px}
+  .grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  .grid-2,.grid-3{grid-template-columns:1fr}
+  .hero{padding:52px 0}
+  .section{padding:42px 0}
+  .student-strip .container{align-items:flex-start;flex-direction:column}
+  th,td{padding:9px;font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container navbar">
+    <a class="brand" href="#utama">PENDIDIKAN ISLAM <span>✦</span></a>
+    <button class="menu-toggle" id="menuToggle" type="button">☰ Menu</button>
+    <nav id="mainNav">
+      <a href="#utama">Utama</a>
+      <a href="#daftar">Pendaftaran</a>
+      <a href="#pengenalan">Pengenalan</a>
+      <a href="#dalil">Dalil</a>
+      <a href="#solat">Solat Jumaat</a>
+      <a href="#kategori">Kategori</a>
+      <a href="#hikmah">Hikmah</a>
+      <a href="#khutbah">Khutbah</a>
+      <a href="#adab">Adab</a>
+      <a href="#amalan">Amalan Sunat</a>
+      <a href="#contoh">Contoh Khutbah</a>
+      <a href="#aktiviti">Aktiviti & Kuiz</a>
+      <a href="#penilaian">Penilaian</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="utama">
+  <div class="container hero-content">
+    <div class="kicker">Bidang Ibadah · Tingkatan 2</div>
+    <h1>Solat Jumaat dan Khutbah Jumaat</h1>
+    <p>Mari memahami tuntutan solat Jumaat, menghayati khutbah dan membina amalan sebagai seorang Muslim yang berilmu serta beradab.</p>
+    <p><span class="badge">Standard Kandungan 4.9</span></p>
+    <a href="#daftar" class="btn btn-gold">MULA PEMBELAJARAN →</a>
+  </div>
+</section>
+
+<div class="student-strip hidden" id="studentStrip">
+  <div class="container">
+    <div>👤 <strong id="studentIdentity"></strong></div>
+    <button class="btn btn-outline" id="changeStudentBtn" type="button">Tukar Maklumat</button>
+  </div>
+</div>
+
+<main>
+<section class="section" id="daftar">
+  <div class="container grid-2">
+    <div>
+      <div class="section-heading">
+        <div class="section-kicker">SEBELUM BELAJAR</div>
+        <h2>Pendaftaran Murid</h2>
+        <p>Daftar terlebih dahulu untuk membuka kandungan pembelajaran dan aktiviti.</p>
+      </div>
+      <div class="notice">Maklumat nama dan kelas akan direkodkan ke Google Sheets selepas sambungan sistem disediakan.</div>
+      <div id="registrationMessage" class="message"></div>
+    </div>
+    <div class="card">
+      <form id="registrationForm">
+        <div class="form-group">
+          <label for="studentName">Nama Murid</label>
+          <input class="form-control" id="studentName" maxlength="80" required placeholder="Masukkan nama penuh">
+        </div>
+        <div class="form-group">
+          <label for="studentClass">Kelas</label>
+          <select class="form-control" id="studentClass" required>
+            <option value="">-- Pilih kelas --</option>
+            <option value="2 Abu Bakar">2 Abu Bakar</option>
+            <option value="2 Umar">2 Umar</option>
+            <option value="2 Uthman">2 Uthman</option>
+          </select>
+        </div>
+        <button class="btn btn-dark" id="registerButton" type="submit">DAFTAR & MULA BELAJAR</button>
+        <p class="form-hint">Pendaftaran memerlukan sambungan Google Apps Script yang sah.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div id="learningContent" class="hidden">
+<section class="section alt" id="pengenalan">
+  <div class="container">
+    <div class="section-heading">
+      <div class="section-kicker">UNIT 1 · SOLAT JUMAAT</div>
+      <h2>Pengenalan Solat Jumaat</h2>
+      <p>Kenali maksud dan hukum solat Jumaat.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>📖 Maksud dari segi bahasa</h3>
+        <p>Perhimpunan pada hari Jumaat untuk berhimpun.</p>
+      </div>
+      <div class="card">
+        <h3>🕌 Maksud dari segi istilah</h3>
+        <p>Solat dua rakaat secara berjemaah pada hari Jumaat dalam waktu Zuhur, didahului oleh dua khutbah serta rukun dan syarat tertentu. Solat ini menggantikan solat Zuhur.</p>
+      </div>
+    </div>
+    <div class="card spacer-top">
+      <h3>Hukum Solat Jumaat</h3>
+      <p><strong>Fardu ain</strong> bagi setiap lelaki Muslim yang mukalaf.</p>
+    </div>
+    <div class="section-heading spacer-top">
+      <h3>Objektif Pembelajaran</h3>
+      <p>Pada akhir pembelajaran, murid dapat:</p>
+    </div>
+    <ol>
+      <li>Menyatakan maksud, hukum dan dalil solat Jumaat dengan betul.</li>
+      <li>Menyenaraikan 7 syarat wajib solat Jumaat.</li>
+      <li>Menjelaskan 6 syarat sah solat Jumaat.</li>
+      <li>Menjelaskan maksud mustautin, mukim dan musafir serta hukum mereka menunaikan solat Jumaat.</li>
+      <li>Menghuraikan hikmah solat Jumaat dan mengaitkannya dengan kehidupan.</li>
+      <li>Menyatakan maksud dan hukum khutbah Jumaat dengan betul.</li>
+      <li>Menjelaskan sekurang-kurangnya 4 syarat khutbah Jumaat.</li>
+      <li>Menerangkan rukun khutbah Jumaat dengan tepat.</li>
+      <li>Menjelaskan sunat khutbah Jumaat dengan betul.</li>
+      <li>Menerangkan adab mendengar khutbah Jumaat dengan betul.</li>
+      <li>Melaksanakan amali khutbah Jumaat dengan tertib.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="dalil">
+  <div class="container">
+    <div class="section-heading">
+      <div class="section-kicker">DALIL NAQLI</div>
+      <h2>Dalil Solat Jumaat</h2>
+    </div>
+    <div class="card">
+      <h3>1. Firman Allah SWT</h3>
+      <div class="arabic">يَا أَيُّهَا الَّذِينَ آمَنُوا إِذَا نُودِيَ لِلصَّلَاةِ مِنْ يَوْمِ الْجُمُعَةِ فَاسْعَوْا إِلَى ذِكْرِ اللَّهِ وَذَرُوا الْبَيْعَ</div>
+      <p><strong>Surah al-Jumu’ah, ayat 9.</strong></p>
+      <div class="translation">Wahai orang yang beriman! Apabila diseru untuk menunaikan solat pada hari Jumaat, maka segeralah kamu pergi mengingati Allah (menunaikan solat Jumaat) dan tinggalkanlah jual beli.</div>
+    </div>
+    <div class="card spacer-top">
+      <h3>2. Hadis daripada Tariq bin Syihab RA</h3>
+      <p>Rasulullah SAW bersabda:</p>
+      <div class="arabic">الْجُمُعَةُ حَقٌّ وَاجِبٌ عَلَى كُلِّ مُسْلِمٍ فِي جَمَاعَةٍ إِلَّا أَرْبَعَةً: عَبْدٌ مَمْلُوكٌ، أَوِ امْرَأَةٌ، أَوْ صَبِيٌّ، أَوْ مَرِيضٌ</div>
+      <p><strong>Riwayat Abu Daud.</strong></p>
+      <div class="translation">Solat Jumaat wajib ditunaikan secara berjemaah oleh setiap orang Islam kecuali empat golongan, iaitu hamba, perempuan, kanak-kanak dan orang sakit.</div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="solat">
+  <div class="container">
+    <div class="section-heading">
+      <div class="section-kicker">FAKTA UTAMA</div>
+      <h2>Syarat Wajib dan Syarat Sah Solat Jumaat</h2>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>7 Syarat Wajib Solat Jumaat</h3>
+        <ol>
+          <li>Islam, bukan kafir.</li><li>Baligh, bukan kanak-kanak.</li>
+          <li>Berakal, bukan gila.</li><li>Merdeka, bukan hamba.</li>
+          <li>Lelaki, bukan perempuan.</li><li>Sihat.</li>
+          <li>Mustautin, bukan musafir. Solat Jumaat tidak wajib bagi mukim yang bukan mustautin.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>6 Syarat Sah Solat Jumaat</h3>
+        <ol>
+          <li>Didirikan dalam masjid.</li>
+          <li>Bilangan jemaah sekurang-kurangnya 40 orang yang mustautin termasuk imam.</li>
+          <li>Didirikan dalam waktu Zuhur.</li>
+          <li>Hanya satu solat Jumaat bagi setiap tempat.</li>
+          <li>Didirikan secara berjemaah.</li>
+          <li>Didahului dengan dua khutbah.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="kategori">
+  <div class="container">
+    <div class="section-heading">
+      <div class="section-kicker">KENALI PERBEZAANNYA</div>
+      <h2>Mustautin, Mukim dan Musafir</h2>
+    </div>
+    <div class="card">
+      <table>
+        <thead><tr><th>Kategori</th><th>Maksud</th><th>Hukum Solat Jumaat</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Mustautin</strong></td><td>Orang yang tinggal tetap di sesuatu tempat.</td><td>Wajib solat Jumaat.</td></tr>
+          <tr><td><strong>Musafir</strong></td><td>Orang yang berada dalam perjalanan dengan jarak melebihi dua marhalah, iaitu 81 kilometer.</td><td>Tidak wajib solat Jumaat.</td></tr>
+          <tr><td><strong>Mukim</strong></td><td>Orang yang menetap sementara di sesuatu tempat tetapi tidak berniat untuk menetap selama-lamanya.</td><td>Tidak wajib solat Jumaat.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="hikmah">
+  <div class="container">
+    <div class="section-heading">
+      <div class="section-kicker">PENGHAYATAN</div>
+      <h2>Hikmah Solat Jumaat</h2>
+    </div>
+    <div class="grid-3">
+      <div class="info-card"><div class="symbol">🕌</div><h3>Syiar Islam</h3><p>Melaksanakan salah satu syiar Islam, iaitu solat Jumaat.</p></div>
+      <div class="info-card"><div class="symbol">🌙</div><h3>Hari kebesaran</h3><p>Menzahirkan syiar Islam pada hari kebesaran umat Islam.</p></div>
+      <div class="info-card"><div class="symbol">🤝</div><h3>Hubungan erat</h3><p>Saling mengenali dan mengeratkan hubungan antara umat Islam.</p></div>
+      <div class="info-card"><div class="symbol">🫱🏻‍🫲🏽</div><h3>Perpaduan</h3><p>Memupuk semangat perpaduan umat Islam serta menggalakkan kerjasama dalam menyelesaikan masalah dan melaksanakan aktiviti seperti khutbah dan solat Jumaat.</p></div>
+      <div class="info-card"><div class="symbol">⏰</div><h3>Bersedia</h3><p>Melatih umat Islam supaya sentiasa bersedia.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="khutbah">
+  <div class="container">
+    <div class="section-heading">
+      <div class="section-kicker">UNIT 2 · KHUTBAH JUMAAT</div>
+      <h2>Maksud dan Hukum Khutbah Jumaat</h2>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Maksud Khutbah Jumaat</h3>
+        <p>Ucapan yang disampaikan oleh khatib sebelum solat Jumaat yang mengandungi nasihat, peringatan dan pengajaran untuk memenuhi syarat tertentu.</p>
+      </div>
+      <div class="card">
+        <h3>Hukum Khutbah Jumaat</h3>
+        <p><strong>Wajib</strong> dan termasuk dalam syarat sah solat Jumaat.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="syarat-khutbah">
+  <div class="container">
+    <div class="section-heading"><div class="section-kicker">FAKTA UTAMA</div><h2>Syarat Khutbah Jumaat</h2></div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>4 Syarat Khatib</h3>
+        <ol>
+          <li>Khatib berdiri bagi yang mampu dan duduk antara dua khutbah.</li>
+          <li>Khutbah disampaikan sebelum solat Jumaat.</li>
+          <li>Rukun khutbah disampaikan dalam bahasa Arab.</li>
+          <li>Khatib suci daripada hadas kecil dan hadas besar serta menutup aurat.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>2 Syarat Khutbah</h3>
+        <ol>
+          <li>Berturut-turut antara dua khutbah, khutbah pertama dan khutbah kedua serta diikuti dengan solat.</li>
+          <li>Rukun khutbah dibaca oleh khatib dan didengar oleh jemaah yang wajib solat Jumaat.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="rukun">
+  <div class="container">
+    <div class="section-heading"><div class="section-kicker">WAJIB DIKETAHUI</div><h2>5 Rukun Khutbah</h2></div>
+    <div class="grid-3">
+      <div class="info-card"><span class="number">1</span><h3>Memuji Allah SWT</h3><p>Sekurang-kurangnya dengan lafaz Alhamdulillah.</p></div>
+      <div class="info-card"><span class="number">2</span><h3>Berselawat</h3><p>Sekurang-kurangnya dengan lafaz Allahumma salli ala Sayyidina Muhammad.</p></div>
+      <div class="info-card"><span class="number">3</span><h3>Nasihat takwa</h3><p>Memberi nasihat supaya bertakwa.</p></div>
+      <div class="info-card"><span class="number">4</span><h3>Ayat al-Quran</h3><p>Membaca satu ayat al-Quran pada satu daripada dua khutbah.</p></div>
+      <div class="info-card"><span class="number">5</span><h3>Doa untuk Muslim</h3><p>Berdoa untuk orang Islam dalam khutbah kedua, sekurang-kurangnya dengan lafaz Allahummaghfir lil muslimin wal muslimat.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="sunat">
+  <div class="container">
+    <div class="section-heading"><div class="section-kicker">AMALAN SUNAT</div><h2>Sunat Khutbah Jumaat</h2></div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Sunat Khatib</h3>
+        <ol>
+          <li>Berkhutbah di atas mimbar.</li>
+          <li>Duduk di atas mimbar sebelum menyampaikan khutbah.</li>
+          <li>Memegang tongkat dan menghadapkan badan ke arah jemaah ketika menyampaikan khutbah.</li>
+          <li>Memulakan salam ketika naik mimbar.</li>
+          <li>Membaca surah al-Quran selepas khutbah pertama sebelum khutbah kedua.</li>
+          <li>Memendekkan kedua-dua khutbah. Khutbah kedua lebih pendek daripada khutbah pertama.</li>
+          <li>Memperbanyakkan doa.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Sunat Makmum</h3>
+        <ol>
+          <li>Mendengar khutbah dengan bersungguh-sungguh.</li>
+          <li>Melaksanakan solat sunat tahiyatul masjid jika khatib belum berkhutbah.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="adab">
+  <div class="container">
+    <div class="section-heading"><div class="section-kicker">HADIS DAN PENGHAYATAN</div><h2>Adab Mendengar Khutbah</h2></div>
+    <div class="card">
+      <h3>Hadis daripada Abu Hurairah RA</h3>
+      <p>Rasulullah SAW bersabda:</p>
+      <div class="arabic">إِذَا قُلْتَ لِصَاحِبِكَ أَنْصِتْ يَوْمَ الْجُمُعَةِ وَالْإِمَامُ يَخْطُبُ فَقَدْ لَغَوْتَ</div>
+      <p><strong>Riwayat al-Bukhari dan Muslim.</strong></p>
+      <div class="translation">Apabila kamu berkata kepada sahabat kamu, “Diamlah” pada hari Jumaat ketika imam sedang berkhutbah, maka kamu telah melakukan perkara yang sia-sia.</div>
+    </div>
+    <div class="grid-3 spacer-top">
+      <div class="info-card">👂<h3>Fokus</h3><p>Memberikan sepenuh tumpuan ketika mendengar khutbah.</p></div>
+      <div class="info-card">🤫<h3>Diam</h3><p>Diam dan tidak bercakap-cakap.</p></div>
+      <div class="info-card">🙂<h3>Tidak tidur</h3><p>Tidak tidur ketika khutbah berlangsung.</p></div>
+      <div class="info-card">🧍<h3>Jaga tingkah laku</h3><p>Tidak melakukan perkara yang mengganggu jemaah lain.</p></div>
+      <div class="info-card">📵<h3>Elak gangguan</h3><p>Tidak melakukan perkara yang boleh mengganggu tumpuan ketika mendengar khutbah.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="amalan">
+  <div class="container">
+    <div class="section-heading"><div class="section-kicker">AMALAN HARIAN</div><h2>Amalan Sunat Hari Jumaat</h2></div>
+    <div class="grid-3">
+      <div class="info-card">✂️ Memotong kuku dan membersihkan diri.</div>
+      <div class="info-card">👔 Memakai pakaian yang bersih.</div>
+      <div class="info-card">🌸 Memakai wangian.</div>
+      <div class="info-card">🚿 Mandi sunat.</div>
+      <div class="info-card">🪥 Memakai pakaian yang baik dan bersih serta bersugi.</div>
+      <div class="info-card">🍽️ Bersarapan di masjid.</div>
+      <div class="info-card">🕌 Menunaikan solat sunat tahiyatul masjid, solat sunat qabliyah dan ba’diyah.</div>
+      <div class="info-card">🤲 Memperbanyakkan selawat ke atas Rasulullah SAW dan berdoa.</div>
+      <div class="info-card">📖 Membaca surah al-Kahfi.</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contoh">
+  <div class="container">
+    <div class="section-heading"><div class="section-kicker">BAHAN AMALI</div><h2>Contoh Khutbah Jumaat</h2><p>Contoh teks untuk latihan dan main peranan.</p></div>
+    <div class="card">
+      <h3>Khutbah Pertama</h3>
+      <div class="arabic">الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ</div>
+      <p><strong>Maksud:</strong> Segala puji bagi Allah, Tuhan sekalian alam.</p>
+      <div class="arabic">وَالصَّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ وَعَلَى آلِهِ وَصَحْبِهِ أَجْمَعِينَ</div>
+      <p><strong>Maksud:</strong> Selawat dan salam ke atas Rasulullah SAW serta keluarga dan para sahabat baginda sekalian.</p>
+      <div class="arabic">أَمَّا بَعْدُ: فَيَا عِبَادَ اللَّهِ، اتَّقُوا اللَّهَ</div>
+      <p><strong>Maksud:</strong> Wahai hamba-hamba Allah, bertakwalah kepada Allah.</p>
+      <p>Semoga kita semua berada dalam rahmat Allah SWT.</p>
+      <p>Marilah kita meningkatkan ketakwaan kepada Allah SWT dengan melaksanakan segala perintah-Nya dan meninggalkan segala larangan-Nya.</p>
+      <p><strong>Firman Allah SWT:</strong></p>
+      <div class="arabic">فَسَبِّحْهُ وَأَحْمِدْهُ</div>
+      <p><strong>Surah al-Syu’ara, ayat 170.</strong></p>
+      <p><strong>Maksud:</strong> Maka bertasbihlah dan pujilah Allah.</p>
+      <div class="arabic">بارَكَ اللَّهُ لِي وَلَكُمْ</div>
+      <p><strong>Maksud:</strong> Semoga Allah memberkati kita semua.</p>
+    </div>
+    <div class="card spacer-top">
+      <h3>Khutbah Kedua</h3>
+      <div class="arabic">الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ</div>
+      <p><strong>Maksud:</strong> Segala puji bagi Allah, Tuhan sekalian alam.</p>
+      <div class="arabic">وَالصَّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ وَعَلَى آلِهِ وَصَحْبِهِ أَجْمَعِينَ</div>
+      <p><strong>Maksud:</strong> Selawat dan salam ke atas Rasulullah SAW serta keluarga dan para sahabat baginda sekalian.</p>
+      <div class="arabic">أَمَّا بَعْدُ: فَيَا عِبَادَ اللَّهِ، اتَّقُوا اللَّهَ</div>
+      <p><strong>Maksud:</strong> Wahai hamba-hamba Allah, bertakwalah kepada Allah.</p>
+      <p>Semoga kita semua berada dalam rahmat Allah SWT.</p>
+      <p>Bersama-sama kita memperkukuh akidah, memelihara keselamatan dan kesejahteraan umat Islam serta meningkatkan keimanan kepada Allah SWT.</p>
+      <p><strong>Firman Allah SWT:</strong></p>
+      <div class="arabic">فَسَبِّحْهُ وَأَحْمِدْهُ</div>
+      <p><strong>Surah al-Syu’ara, ayat 170.</strong></p>
+      <p><strong>Maksud:</strong> Maka bertasbihlah dan pujilah Allah.</p>
+      <div class="arabic">اللَّهُمَّ اغْفِرْ لِلْمُسْلِمِينَ وَالْمُسْلِمَاتِ، وَالْمُؤْمِنِينَ وَالْمُؤْمِنَاتِ، الْأَحْيَاءِ مِنْهُمْ وَالْأَمْوَاتِ، إِنَّكَ سَمِيعُ الدُّعَاءِ</div>
+      <p><strong>Maksud:</strong> Ya Allah, ampunilah orang Islam lelaki dan perempuan, orang beriman lelaki dan perempuan, yang masih hidup dan yang telah meninggal dunia. Sesungguhnya Engkau Maha Mendengar doa.</p>
+      <div class="arabic">أَقُولُ قَوْلِي هَذَا وَأَسْتَغْفِرُ اللَّهَ الْعَظِيمَ لِي وَلَكُمْ</div>
+      <p><strong>Maksud:</strong> Aku mengucapkan kata-kata ini dan memohon keampunan daripada Allah Yang Maha Agung untuk diriku dan kamu semua.</p>
+    </div>
+    <div class="notice spacer-top">
+      <strong>Aktiviti Amali Khutbah Jumaat:</strong> Murid melaksanakan amali khutbah Jumaat secara main peranan (Role Play). Seorang murid menjadi khatib dan murid lain menjadi jemaah.
+      <p><button class="btn btn-dark" type="button" onclick="document.getElementById('amaliArahan').classList.toggle('hidden')">MULA AMALI KHUTBAH</button></p>
+      <div id="amaliArahan" class="hidden"><ol><li>Susun peranan khatib dan jemaah.</li><li>Gunakan contoh khutbah yang dipaparkan.</li><li>Amalkan tertib dan adab ketika menyampaikan serta mendengar khutbah.</li></ol></div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="aktiviti">
+  <div class="container">
+    <div class="section-heading"><div class="section-kicker">UJI KEFAHAMAN</div><h2>Aktiviti Interaktif</h2><p>Jawab semua aktiviti untuk menguji pengetahuan anda.</p></div>
+
+    <div class="activity-card">
+      <h3>Aktiviti 1: Kuiz Objektif (10 soalan)</h3>
+      <form id="quizForm">
+        <div id="quizQuestions"></div>
+        <button class="btn btn-dark" type="submit">Semak Jawapan Kuiz</button>
+        <button class="btn btn-outline" type="button" id="resetQuizBtn">Cuba Semula</button>
+      </form>
+      <div id="quizScorePanel" class="score-panel hidden"><div>Markah Kuiz</div><div class="score-number" id="quizScore">0/10</div><div id="quizScoreMessage"></div></div>
+    </div>
+
+    <div class="activity-card">
+      <h3>Aktiviti 2: Padanan Istilah</h3>
+      <p>Pilih maksud yang betul bagi setiap istilah.</p>
+      <form id="matchingForm">
+        <div id="matchingQuestions"></div>
+        <button class="btn btn-dark" type="submit">Semak Padanan</button>
+        <button class="btn btn-outline" type="button" id="resetMatchingBtn">Cuba Semula</button>
+      </form>
+      <div id="matchingMessage" class="message"></div>
+      <div id="matchingScorePanel" class="score-panel hidden"><div>Markah Padanan</div><div class="score-number" id="matchingScore">0/8</div><div id="matchingScoreMessage"></div></div>
+    </div>
+
+    <div class="activity-card">
+      <h3>Aktiviti 3: Betul atau Salah</h3>
+      <form id="trueFalseForm">
+        <div id="trueFalseQuestions"></div>
+        <button class="btn btn-dark" type="submit">Semak Jawapan</button>
+        <button class="btn btn-outline" type="button" id="resetTrueFalseBtn">Cuba Semula</button>
+      </form>
+      <div id="trueFalseScorePanel" class="score-panel hidden"><div>Markah Betul atau Salah</div><div class="score-number" id="trueFalseScore">0/10</div><div id="trueFalseScoreMessage"></div></div>
+    </div>
+
+    <div class="activity-card">
+      <h3>Aktiviti 4: Soalan KBAT</h3>
+      <p>Tulis jawapan berdasarkan pemahaman dan pengalaman anda. Kemudian tekan butang untuk melihat cadangan jawapan.</p>
+      <div id="kbatQuestions"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="penilaian">
+  <div class="container">
+    <div class="section-heading"><div class="section-kicker">RUMUSAN PENCAPAIAN</div><h2>Penilaian Pembelajaran</h2></div>
+    <div class="card">
+      <p>Markah aktiviti anda akan dipaparkan di bawah.</p>
+      <div class="grid-3">
+        <div class="info-card"><h3>Kuiz Objektif</h3><div class="score-number" style="color:#142d4e" id="summaryQuiz">Belum dijawab</div></div>
+        <div class="info-card"><h3>Padanan</h3><div class="score-number" style="color:#142d4e" id="summaryMatching">Belum dijawab</div></div>
+        <div class="info-card"><h3>Betul atau Salah</h3><div class="score-number" style="color:#142d4e" id="summaryTrueFalse">Belum dijawab</div></div>
+      </div>
+      <div id="scoreSubmitMessage" class="message"></div>
+      <button class="btn btn-dark spacer-top" id="submitFinalScoreBtn" type="button" disabled>HANTAR MARKAH KUIZ KE REKOD</button>
+      <p class="form-hint">Markah kuiz objektif dihantar ke rekod murid. Pastikan sambungan Google Sheets telah disediakan.</p>
+    </div>
+  </div>
+</section>
+</div>
+</main>
+
+<footer><div class="container">Pembelajaran Interaktif Pendidikan Islam Tingkatan 2 · Solat Jumaat dan Khutbah Jumaat</div></footer>
+
+<script>
+"use strict";
+
+/* ==========================================================
+   TETAPAN PENTING
+   Masukkan URL Web App Google Apps Script selepas Code.gs
+   disediakan dan diterbitkan.
+   ========================================================== */
+const CONFIG = {
+  GOOGLE_SCRIPT_URL: "MASUKKAN_URL_WEB_APP_GOOGLE_APPS_SCRIPT_DI_SINI",
+  TIMEOUT: 20000
+};
+
+const ALLOWED_CLASSES = ["2 Abu Bakar","2 Umar","2 Uthman"];
+const state = {
+  student:null,
+  sessionId:null,
+  quizScore:null,
+  matchingScore:null,
+  trueFalseScore:null,
+  registering:false,
+  sendingScore:false
+};
+
+const quizData = [
+ {q:"Apakah maksud solat Jumaat dari segi istilah?",o:["Solat empat rakaat pada hari Jumaat","Solat dua rakaat berjemaah dalam waktu Zuhur didahului dua khutbah","Solat sunat sebelum Zuhur","Solat bersendirian pada hari Jumaat"],a:1,e:"Solat Jumaat ialah solat dua rakaat berjemaah dalam waktu Zuhur yang didahului dua khutbah."},
+ {q:"Apakah hukum solat Jumaat?",o:["Sunat muakkad","Harus","Fardu ain bagi lelaki Muslim yang mukalaf","Fardu kifayah"],a:2,e:"Solat Jumaat fardu ain bagi setiap lelaki Muslim yang mukalaf."},
+ {q:"Surah manakah yang menjadi dalil kewajipan solat Jumaat dalam bahan pembelajaran?",o:["Surah al-Fatihah","Surah al-Jumu’ah ayat 9","Surah al-Ikhlas","Surah al-Falaq"],a:1,e:"Dalil yang diberikan ialah Surah al-Jumu’ah ayat 9."},
+ {q:"Berapakah bilangan syarat wajib solat Jumaat?",o:["5","6","7","8"],a:2,e:"Terdapat tujuh syarat wajib solat Jumaat."},
+ {q:"Antara berikut, yang manakah syarat sah solat Jumaat?",o:["Dilakukan selepas Isyak","Didirikan dalam waktu Zuhur","Dilakukan bersendirian","Tidak perlu khutbah"],a:1,e:"Solat Jumaat didirikan dalam waktu Zuhur."},
+ {q:"Siapakah yang dimaksudkan dengan mustautin?",o:["Orang yang tinggal tetap di sesuatu tempat","Orang yang sedang bermusafir","Orang yang singgah sebentar","Orang yang berpindah setiap hari"],a:0,e:"Mustautin ialah orang yang tinggal tetap di sesuatu tempat."},
+ {q:"Apakah hukum khutbah Jumaat?",o:["Sunat","Harus","Makruh","Wajib dan termasuk syarat sah solat Jumaat"],a:3,e:"Khutbah Jumaat wajib dan termasuk dalam syarat sah solat Jumaat."},
+ {q:"Berapakah bilangan rukun khutbah?",o:["3","4","5","6"],a:2,e:"Terdapat lima rukun khutbah."},
+ {q:"Apakah adab ketika imam sedang menyampaikan khutbah?",o:["Berbual dengan rakan","Bermain telefon","Memberikan sepenuh tumpuan dan diam","Tidur"],a:2,e:"Jemaah hendaklah memberikan sepenuh tumpuan dan tidak bercakap."},
+ {q:"Antara berikut, yang manakah amalan sunat hari Jumaat?",o:["Membaca surah al-Kahfi","Mengganggu jemaah","Bercakap ketika khutbah","Datang lewat dengan sengaja"],a:0,e:"Membaca surah al-Kahfi ialah salah satu amalan sunat hari Jumaat."}
+];
+
+const matchingData = [
+ {term:"Mustautin",answer:"Orang yang tinggal tetap di sesuatu tempat.",key:"a"},
+ {term:"Mukim",answer:"Orang yang menetap sementara dan tidak berniat menetap selama-lamanya.",key:"b"},
+ {term:"Musafir",answer:"Orang yang berada dalam perjalanan melebihi dua marhalah (81 kilometer).",key:"c"},
+ {term:"Solat Jumaat",answer:"Solat dua rakaat berjemaah dalam waktu Zuhur didahului dua khutbah.",key:"d"},
+ {term:"Khutbah Jumaat",answer:"Ucapan khatib sebelum solat Jumaat yang mengandungi nasihat dan peringatan.",key:"e"},
+ {term:"Rukun khutbah",answer:"Lima perkara asas yang mesti disempurnakan dalam khutbah.",key:"f"},
+ {term:"Syarat wajib",answer:"Ketetapan yang menyebabkan seseorang diwajibkan menunaikan solat Jumaat.",key:"g"},
+ {term:"Syarat sah",answer:"Ketetapan yang perlu dipenuhi supaya solat Jumaat sah.",key:"h"}
+];
+
+const matchingOptions = [
+ ["a","Orang yang tinggal tetap di sesuatu tempat."],
+ ["b","Orang yang menetap sementara dan tidak berniat menetap selama-lamanya."],
+ ["c","Orang yang berada dalam perjalanan melebihi dua marhalah (81 kilometer)."],
+ ["d","Solat dua rakaat berjemaah dalam waktu Zuhur didahului dua khutbah."],
+ ["e","Ucapan khatib sebelum solat Jumaat yang mengandungi nasihat dan peringatan."],
+ ["f","Lima perkara asas yang mesti disempurnakan dalam khutbah."],
+ ["g","Ketetapan yang menyebabkan seseorang diwajibkan menunaikan solat Jumaat."],
+ ["h","Ketetapan yang perlu dipenuhi supaya solat Jumaat sah."]
+];
+
+const trueFalseData = [
+ {q:"Solat Jumaat ialah solat dua rakaat.",a:true,e:"Betul. Solat Jumaat dilakukan sebanyak dua rakaat."},
+ {q:"Solat Jumaat menggantikan solat Zuhur.",a:true,e:"Betul. Solat Jumaat menggantikan solat Zuhur."},
+ {q:"Terdapat enam syarat wajib solat Jumaat.",a:false,e:"Salah. Terdapat tujuh syarat wajib solat Jumaat."},
+ {q:"Musafir yang memenuhi maksud dalam bahan pembelajaran wajib menunaikan solat Jumaat.",a:false,e:"Salah. Hukum yang dinyatakan bagi musafir ialah tidak wajib solat Jumaat."},
+ {q:"Khutbah Jumaat disampaikan selepas solat Jumaat.",a:false,e:"Salah. Khutbah disampaikan sebelum solat Jumaat."},
+ {q:"Rukun khutbah berjumlah lima.",a:true,e:"Betul. Terdapat lima rukun khutbah."},
+ {q:"Khatib hendaklah suci daripada hadas kecil dan hadas besar serta menutup aurat.",a:true,e:"Betul. Perkara ini termasuk syarat khatib."},
+ {q:"Jemaah boleh berbual ketika khutbah sedang berlangsung.",a:false,e:"Salah. Jemaah hendaklah diam dan tidak bercakap-cakap."},
+ {q:"Membaca surah al-Kahfi ialah amalan sunat hari Jumaat.",a:true,e:"Betul. Membaca surah al-Kahfi disenaraikan sebagai amalan sunat."},
+ {q:"Salah satu hikmah solat Jumaat ialah mengeratkan hubungan sesama umat Islam.",a:true,e:"Betul. Solat Jumaat memberi peluang umat Islam saling mengenali dan mengeratkan hubungan."}
+];
+
+const kbatData = [
+ {q:"Seorang murid berbual dengan rakannya ketika khutbah sedang berlangsung. Apakah adab yang sepatutnya dilakukan?",model:"Murid tersebut hendaklah berhenti bercakap, diam dan memberikan sepenuh tumpuan kepada khutbah. Dia juga tidak boleh melakukan perkara yang mengganggu jemaah lain."},
+ {q:"Seorang murid ingin memahami perbezaan mustautin, mukim dan musafir. Bagaimanakah kamu menjelaskannya?",model:"Mustautin ialah orang yang tinggal tetap di sesuatu tempat dan wajib solat Jumaat. Musafir ialah orang yang berada dalam perjalanan melebihi dua marhalah (81 kilometer) dan tidak wajib solat Jumaat. Mukim ialah orang yang menetap sementara tanpa niat menetap selama-lamanya dan tidak wajib solat Jumaat."},
+ {q:"Mengapakah solat Jumaat penting dalam mengeratkan hubungan sesama umat Islam?",model:"Solat Jumaat menghimpunkan umat Islam di satu tempat. Mereka dapat saling mengenali, mengeratkan hubungan, memupuk perpaduan dan menggalakkan kerjasama."},
+ {q:"Bagaimanakah kamu boleh mengamalkan adab mendengar khutbah Jumaat dalam kehidupan sebenar?",model:"Saya akan memberikan sepenuh tumpuan, diam, tidak bercakap, tidak tidur dan tidak melakukan perkara yang mengganggu jemaah lain atau tumpuan ketika khutbah."}
+];
+
+function showMessage(element,text,type="info"){
+  element.textContent=text;
+  element.className="message show "+type;
+}
+function hideMessage(element){
+  element.textContent="";
+  element.className="message";
+}
+function createSessionId(){
+  return "S"+Date.now().toString(36)+Math.random().toString(36).slice(2,9);
+}
+
+/* JSONP digunakan supaya halaman GitHub Pages boleh berhubung
+   dengan Web App Apps Script tanpa masalah CORS pada fetch. */
+function sendToGoogleScript(parameters){
+  return new Promise((resolve,reject)=>{
+    if(!CONFIG.GOOGLE_SCRIPT_URL ||
+       CONFIG.GOOGLE_SCRIPT_URL.includes("MASUKKAN_URL")){
+      reject(new Error("URL Google Apps Script belum dimasukkan dalam CONFIG."));
+      return;
+    }
+    const callbackName="gasCallback_"+Date.now()+"_"+Math.floor(Math.random()*100000);
+    const script=document.createElement("script");
+    const timeout=setTimeout(()=>{
+      cleanup();
+      reject(new Error("Sambungan mengambil masa terlalu lama. Sila cuba semula."));
+    },CONFIG.TIMEOUT);
+    function cleanup(){
+      clearTimeout(timeout);
+      delete window[callbackName];
+      if(script.parentNode) script.parentNode.removeChild(script);
+    }
+    window[callbackName]=(response)=>{
+      cleanup();
+      if(response && response.success) resolve(response);
+      else reject(new Error(response?.message || "Permintaan tidak berjaya."));
+    };
+    const query=new URLSearchParams({...parameters,callback:callbackName});
+    script.src=CONFIG.GOOGLE_SCRIPT_URL+"?"+query.toString();
+    script.onerror=()=>{
+      cleanup();
+      reject(new Error("Tidak dapat menghubungi Google Apps Script. Semak URL dan tetapan Web App."));
+    };
+    document.body.appendChild(script);
+  });
+}
+
+const registrationForm=document.getElementById("registrationForm");
+const registrationMessage=document.getElementById("registrationMessage");
+const registerButton=document.getElementById("registerButton");
+const learningContent=document.getElementById("learningContent");
+const studentStrip=document.getElementById("studentStrip");
+const studentIdentity=document.getElementById("studentIdentity");
+
+registrationForm.addEventListener("submit",async(event)=>{
+  event.preventDefault();
+  if(state.registering) return;
+  const name=document.getElementById("studentName").value.trim();
+  const studentClass=document.getElementById("studentClass").value;
+  if(name.length<2){
+    showMessage(registrationMessage,"Sila masukkan nama murid yang sah.","error");return;
+  }
+  if(!ALLOWED_CLASSES.includes(studentClass)){
+    showMessage(registrationMessage,"Sila pilih kelas yang disediakan.","error");return;
+  }
+  state.registering=true;
+  registerButton.disabled=true;
+  registerButton.textContent="SEDANG MENDAFTAR...";
+  hideMessage(registrationMessage);
+  const sessionId=createSessionId();
+  try{
+    await sendToGoogleScript({
+      action:"register",name:name,studentClass:studentClass,sessionId:sessionId
+    });
+    state.student={name,studentClass};
+    state.sessionId=sessionId;
+    state.quizScore=null;
+    state.matchingScore=null;
+    state.trueFalseScore=null;
+    studentIdentity.textContent=name+" · "+studentClass;
+    studentStrip.classList.remove("hidden");
+    learningContent.classList.remove("hidden");
+    showMessage(registrationMessage,"Pendaftaran berjaya. Selamat datang ke pembelajaran interaktif!","success");
+    updateSummary();
+    document.getElementById("pengenalan").scrollIntoView({behavior:"smooth"});
+  }catch(error){
+    showMessage(registrationMessage,error.message+" Kandungan pembelajaran masih dikunci sehingga pendaftaran berjaya.","error");
+  }finally{
+    state.registering=false;
+    registerButton.disabled=false;
+    registerButton.textContent="DAFTAR & MULA BELAJAR";
+  }
+});
+
+document.getElementById("changeStudentBtn").addEventListener("click",()=>{
+  if(!confirm("Tukar maklumat murid? Sesi pembelajaran semasa akan dikunci.")) return;
+  state.student=null;state.sessionId=null;
+  state.quizScore=null;state.matchingScore=null;state.trueFalseScore=null;
+  learningContent.classList.add("hidden");
+  studentStrip.classList.add("hidden");
+  registrationForm.reset();
+  hideMessage(registrationMessage);
+  resetQuiz();resetMatching();resetTrueFalse();
+  updateSummary();
+  document.getElementById("daftar").scrollIntoView({behavior:"smooth"});
+});
+
+document.getElementById("menuToggle").addEventListener("click",()=>{
+  document.getElementById("mainNav").classList.toggle("open");
+});
+document.querySelectorAll("#mainNav a").forEach(link=>{
+  link.addEventListener("click",()=>document.getElementById("mainNav").classList.remove("open"));
+});
+
+/* BINA SOALAN KUIZ */
+function renderQuiz(){
+  const root=document.getElementById("quizQuestions");
+  root.innerHTML="";
+  quizData.forEach((item,index)=>{
+    const div=document.createElement("div");
+    div.className="question";
+    div.innerHTML=`<div class="question-title">${index+1}. ${item.q}</div>
+      <div class="option-list">${item.o.map((option,i)=>
+        `<label class="option"><input type="radio" name="quiz${index}" value="${i}"> <span>${String.fromCharCode(65+i)}. ${option}</span></label>`
+      ).join("")}</div><div class="feedback" id="quizFeedback${index}"></div>`;
+    root.appendChild(div);
+  });
+}
+function resetQuiz(){
+  document.getElementById("quizForm").reset();
+  document.getElementById("quizScorePanel").classList.add("hidden");
+  quizData.forEach((_,i)=>{
+    const f=document.getElementById("quizFeedback"+i);
+    if(f){f.textContent="";f.className="feedback";}
+  });
+  state.quizScore=null;updateSummary();
+}
+document.getElementById("quizForm").addEventListener("submit",(event)=>{
+  event.preventDefault();
+  if(!state.student){alert("Sila daftar dahulu.");return;}
+  let score=0,answered=0;
+  quizData.forEach((item,index)=>{
+    const selected=document.querySelector(`input[name="quiz${index}"]:checked`);
+    const feedback=document.getElementById("quizFeedback"+index);
+    if(!selected){feedback.textContent="Belum dijawab.";feedback.className="feedback bad";return;}
+    answered++;
+    const correct=Number(selected.value)===item.a;
+    if(correct) score++;
+    feedback.textContent=(correct?"Betul! ":"Kurang tepat. Jawapan: "+item.o[item.a]+". ")+item.e;
+    feedback.className="feedback "+(correct?"good":"bad");
+  });
+  if(answered<quizData.length){alert("Sila jawab semua 10 soalan sebelum menyemak.");return;}
+  state.quizScore=score;
+  document.getElementById("quizScore").textContent=score+"/10";
+  document.getElementById("quizScoreMessage").textContent=score>=8?"Cemerlang! Teruskan usaha anda.":score>=5?"Bagus. Ulang kaji bahagian yang belum dikuasai.":"Teruskan belajar dan cuba lagi.";
+  document.getElementById("quizScorePanel").classList.remove("hidden");
+  updateSummary();
+});
+document.getElementById("resetQuizBtn").addEventListener("click",resetQuiz);
+
+/* BINA AKTIVITI PADANAN */
+function renderMatching(){
+  const root=document.getElementById("matchingQuestions");
+  root.innerHTML="";
+  matchingData.forEach((item,index)=>{
+    const div=document.createElement("div");
+    div.className="question";
+    div.innerHTML=`<label class="question-title" for="match${index}">${index+1}. ${item.term}</label>
+      <select class="form-control" id="match${index}">
+      <option value="">-- Pilih maksud --</option>
+      ${matchingOptions.map(([key,value])=>`<option value="${key}">${key.toUpperCase()}. ${value}</option>`).join("")}
+      </select><div class="feedback" id="matchFeedback${index}"></div>`;
+    root.appendChild(div);
+  });
+}
+function resetMatching(){
+  document.getElementById("matchingForm").reset();
+  document.getElementById("matchingScorePanel").classList.add("hidden");
+  hideMessage(document.getElementById("matchingMessage"));
+  matchingData.forEach((_,i)=>{
+    const f=document.getElementById("matchFeedback"+i);
+    if(f){f.textContent="";f.className="feedback";}
+  });
+  state.matchingScore=null;updateSummary();
+}
+document.getElementById("matchingForm").addEventListener("submit",(event)=>{
+  event.preventDefault();
+  if(!state.student){alert("Sila daftar dahulu.");return;}
+  let score=0,answered=0;
+  matchingData.forEach((item,index)=>{
+    const value=document.getElementById("match"+index).value;
+    const feedback=document.getElementById("matchFeedback"+index);
+    if(!value){feedback.textContent="Belum dipilih.";feedback.className="feedback bad";return;}
+    answered++;
+    const correct=value===item.key;
+    if(correct)score++;
+    feedback.textContent=correct?"Padanan betul.":"Jawapan betul ialah "+item.key.toUpperCase()+".";
+    feedback.className="feedback "+(correct?"good":"bad");
+  });
+  if(answered<matchingData.length){alert("Sila lengkapkan semua padanan.");return;}
+  state.matchingScore=score;
+  document.getElementById("matchingScore").textContent=score+"/8";
+  document.getElementById("matchingScoreMessage").textContent=score===8?"Semua padanan tepat!":"Teruskan ulang kaji istilah.";
+  document.getElementById("matchingScorePanel").classList.remove("hidden");
+  updateSummary();
+});
+document.getElementById("resetMatchingBtn").addEventListener("click",resetMatching);
+
+/* BINA BETUL ATAU SALAH */
+function renderTrueFalse(){
+  const root=document.getElementById("trueFalseQuestions");
+  root.innerHTML="";
+  trueFalseData.forEach((item,index)=>{
+    const div=document.createElement("div");
+    div.className="question";
+    div.innerHTML=`<div class="question-title">${index+1}. ${item.q}</div>
+      <div class="option-list">
+        <label class="option"><input type="radio" name="tf${index}" value="true"> Betul</label>
+        <label class="option"><input type="radio" name="tf${index}" value="false"> Salah</label>
+      </div><div class="feedback" id="tfFeedback${index}"></div>`;
+    root.appendChild(div);
+  });
+}
+function resetTrueFalse(){
+  document.getElementById("trueFalseForm").reset();
+  document.getElementById("trueFalseScorePanel").classList.add("hidden");
+  trueFalseData.forEach((_,i)=>{
+    const f=document.getElementById("tfFeedback"+i);
+    if(f){f.textContent="";f.className="feedback";}
+  });
+  state.trueFalseScore=null;updateSummary();
+}
+document.getElementById("trueFalseForm").addEventListener("submit",(event)=>{
+  event.preventDefault();
+  if(!state.student){alert("Sila daftar dahulu.");return;}
+  let score=0,answered=0;
+  trueFalseData.forEach((item,index)=>{
+    const selected=document.querySelector(`input[name="tf${index}"]:checked`);
+    const feedback=document.getElementById("tfFeedback"+index);
+    if(!selected){feedback.textContent="Belum dijawab.";feedback.className="feedback bad";return;}
+    answered++;
+    const correct=(selected.value==="true")===item.a;
+    if(correct)score++;
+    feedback.textContent=(correct?"Betul! ":"Kurang tepat. Jawapan: "+(item.a?"Betul. ":"Salah. "))+item.e;
+    feedback.className="feedback "+(correct?"good":"bad");
+  });
+  if(answered<trueFalseData.length){alert("Sila jawab semua pernyataan.");return;}
+  state.trueFalseScore=score;
+  document.getElementById("trueFalseScore").textContent=score+"/10";
+  document.getElementById("trueFalseScoreMessage").textContent=score>=8?"Tahniah, penguasaan anda sangat baik.":"Baca semula nota dan cuba lagi.";
+  document.getElementById("trueFalseScorePanel").classList.remove("hidden");
+  updateSummary();
+});
+document.getElementById("resetTrueFalseBtn").addEventListener("click",resetTrueFalse);
+
+/* SOALAN KBAT */
+function renderKbat(){
+  const root=document.getElementById("kbatQuestions");
+  root.innerHTML="";
+  kbatData.forEach((item,index)=>{
+    const div=document.createElement("div");
+    div.className="question";
+    div.innerHTML=`<div class="question-title">${index+1}. ${item.q}</div>
+      <textarea class="form-control kbat-answer" id="kbatAnswer${index}" rows="3" placeholder="Tulis jawapan anda..."></textarea>
+      <button class="btn btn-outline spacer-top kbat-check" type="button" data-index="${index}">Semak Cadangan Jawapan</button>
+      <div class="kbat-model hidden" id="kbatModel${index}"><strong>Cadangan jawapan:</strong><p>${item.model}</p></div>
+      <div class="feedback" id="kbatFeedback${index}"></div>`;
+    root.appendChild(div);
+  });
+  root.querySelectorAll(".kbat-check").forEach(button=>{
+    button.addEventListener("click",()=>{
+      const index=Number(button.dataset.index);
+      const answer=document.getElementById("kbatAnswer"+index).value.trim();
+      const feedback=document.getElementById("kbatFeedback"+index);
+      if(answer.length<5){
+        feedback.textContent="Sila tulis jawapan terlebih dahulu.";
+        feedback.className="feedback bad";return;
+      }
+      document.getElementById("kbatModel"+index).classList.remove("hidden");
+      feedback.textContent="Bandingkan jawapan anda dengan cadangan jawapan dan nilai kefahaman sendiri.";
+      feedback.className="feedback good";
+    });
+  });
+}
+
+function updateSummary(){
+  document.getElementById("summaryQuiz").textContent=state.quizScore===null?"Belum dijawab":state.quizScore+"/10";
+  document.getElementById("summaryMatching").textContent=state.matchingScore===null?"Belum dijawab":state.matchingScore+"/8";
+  document.getElementById("summaryTrueFalse").textContent=state.trueFalseScore===null?"Belum dijawab":state.trueFalseScore+"/10";
+  document.getElementById("submitFinalScoreBtn").disabled=!(state.student && state.sessionId && state.quizScore!==null);
+}
+
+document.getElementById("submitFinalScoreBtn").addEventListener("click",async()=>{
+  if(state.sendingScore || state.quizScore===null || !state.sessionId)return;
+  const button=document.getElementById("submitFinalScoreBtn");
+  const message=document.getElementById("scoreSubmitMessage");
+  state.sendingScore=true;button.disabled=true;button.textContent="SEDANG MENGHANTAR...";
+  hideMessage(message);
+  try{
+    await sendToGoogleScript({
+      action:"updateScore",sessionId:state.sessionId,score:String(state.quizScore)
+    });
+    showMessage(message,"Markah kuiz berjaya dikemas kini dalam Google Sheets.","success");
+    button.textContent="MARKAH BERJAYA DIHANTAR";
+  }catch(error){
+    showMessage(message,error.message,"error");
+    button.disabled=false;button.textContent="CUBA HANTAR MARKAH SEMULA";
+  }finally{
+    state.sendingScore=false;
+  }
+});
+
+/* Paparkan aktiviti apabila halaman dimuatkan. */
+renderQuiz();
+renderMatching();
+renderTrueFalse();
+renderKbat();
+updateSummary();
+</script>
+</body>
+</html>
